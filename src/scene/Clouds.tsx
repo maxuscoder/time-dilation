@@ -11,8 +11,8 @@ export function Clouds({ cloudMap, drifting }: CloudsProps) {
   const shell = useRef<Mesh>(null)
   const uniforms = useMemo(() => ({
     ...UniformsUtils.clone(UniformsLib.lights),
-    cloudMap: { value: cloudMap },
-  }), [cloudMap])
+    cloudMap: { value: null },
+  }), [])
 
   useFrame((_, delta) => {
     if (drifting && shell.current) {
@@ -28,6 +28,7 @@ export function Clouds({ cloudMap, drifting }: CloudsProps) {
         transparent
         depthWrite={false}
         uniforms={uniforms}
+        uniforms-cloudMap-value={cloudMap}
         vertexShader={sphereVertex}
         fragmentShader={sunlight + cloudFragment}
       />

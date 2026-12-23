@@ -7,11 +7,12 @@ import sunlight from './shaders/sunlight.glsl?raw'
 type PlanetProps = { dayMap: Texture; nightMap: Texture }
 
 export function Planet({ dayMap, nightMap }: PlanetProps) {
+  // Keep the renderer's light uniforms intact when swapping texture samplers.
   const uniforms = useMemo(() => ({
     ...UniformsUtils.clone(UniformsLib.lights),
-    dayMap: { value: dayMap },
-    nightMap: { value: nightMap },
-  }), [dayMap, nightMap])
+    dayMap: { value: null },
+    nightMap: { value: null },
+  }), [])
 
   return (
     <mesh>
@@ -19,6 +20,8 @@ export function Planet({ dayMap, nightMap }: PlanetProps) {
       <shaderMaterial
         lights
         uniforms={uniforms}
+        uniforms-dayMap-value={dayMap}
+        uniforms-nightMap-value={nightMap}
         vertexShader={sphereVertex}
         fragmentShader={sunlight + planetFragment}
       />

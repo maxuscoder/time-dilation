@@ -1,25 +1,15 @@
-import { useTexture } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
 import { Suspense } from 'react'
-import { SRGBColorSpace } from 'three'
 import { Atmosphere } from './Atmosphere'
 import { Clouds } from './Clouds'
 import { EarthCameraControls } from './EarthCameraControls'
 import { Planet } from './Planet'
 import { Sunlight } from './Sunlight'
-import dayMapUrl from './textures/blue-marble.webp'
-import nightMapUrl from './textures/black-marble.webp'
-import cloudMapUrl from './textures/blue-marble-clouds.webp'
-
-const textureUrls = [dayMapUrl, nightMapUrl, cloudMapUrl]
+import { useEarthTextures } from './useEarthTextures'
 
 function Earth({ driftingClouds }: { driftingClouds: boolean }) {
-  const [dayMap, nightMap, cloudMap] = useTexture(textureUrls, ([dayMap]) => {
-    dayMap.colorSpace = SRGBColorSpace
-    dayMap.anisotropy = 4
-    dayMap.needsUpdate = true
-  })
+  const { dayMap, nightMap, cloudMap } = useEarthTextures()
 
   return (
     <group rotation-y={-1.42}>
