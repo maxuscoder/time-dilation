@@ -1,11 +1,12 @@
 import { CameraControls, CameraControlsImpl } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { useLayoutEffect } from 'react'
+import type { RefObject } from 'react'
 import { MathUtils, PerspectiveCamera } from 'three'
 
 const actions = CameraControlsImpl.ACTION
 
-export function EarthCameraControls() {
+export function EarthCameraControls({ controlsRef }: { controlsRef: RefObject<CameraControls | null> }) {
   const camera = useThree((state) => state.camera)
   const { width, height } = useThree((state) => state.size)
 
@@ -21,6 +22,7 @@ export function EarthCameraControls() {
 
   return (
     <CameraControls
+      ref={controlsRef}
       minDistance={1.6}
       maxDistance={11}
       smoothTime={0.24}

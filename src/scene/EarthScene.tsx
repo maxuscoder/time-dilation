@@ -1,6 +1,8 @@
+import type { CameraControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
 import { Suspense } from 'react'
+import type { RefObject } from 'react'
 import { Atmosphere } from './Atmosphere'
 import { Clouds } from './Clouds'
 import { EarthCameraControls } from './EarthCameraControls'
@@ -20,7 +22,7 @@ function Earth({ driftingClouds }: { driftingClouds: boolean }) {
   )
 }
 
-export function EarthScene() {
+export function EarthScene({ controlsRef }: { controlsRef: RefObject<CameraControls | null> }) {
   const reduceMotion = useReducedMotion()
 
   return (
@@ -35,7 +37,7 @@ export function EarthScene() {
     >
       <color attach="background" args={['#000000']} />
       <Sunlight />
-      <EarthCameraControls />
+      <EarthCameraControls controlsRef={controlsRef} />
       <Suspense fallback={null}>
         <Earth driftingClouds={!reduceMotion} />
       </Suspense>
