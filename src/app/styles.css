@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-space: #080b14;
+  --color-starlight: #f3f5ff;
+  --color-mist: #aab8d2;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-space text-starlight antialiased;
+}
+
+.pastbeam-backdrop {
+  background-image:
+    radial-gradient(ellipse at 50% 44%, #536ac744, transparent 60%),
+    linear-gradient(150deg, transparent 18%, #111a31 53%, transparent 83%);
+}
