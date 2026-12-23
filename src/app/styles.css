@@ -11,11 +11,5 @@
 }
 
 body {
-  @apply bg-space text-starlight antialiased;
-}
-
-.pastbeam-backdrop {
-  background-image:
-    radial-gradient(ellipse at 50% 44%, #536ac744, transparent 60%),
-    linear-gradient(150deg, transparent 18%, #111a31 53%, transparent 83%);
+  @apply overscroll-none bg-black text-starlight antialiased;
 }
